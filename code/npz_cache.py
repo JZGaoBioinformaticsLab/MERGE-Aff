@@ -11,7 +11,7 @@ import tempfile
 import numpy as np
 from implementation import IMPLEMENTATION_VERSION
 
-FORMAT_VERSION = 'staple_npz_v1'
+FORMAT_VERSION = 'MERGEAff_npz_v1'
 DEFAULT_THRESHOLDS = [2.0, 2.5, 3.0, 3.5, 4.0]
 SCALE_FIELDS = ('simplex_0', 'simplex_1', 'features_0', 'features_1', 'adj_0',
                 'adj_1', 'upper_degree_0', 'lower_degree_1', 'num_0', 'num_1')

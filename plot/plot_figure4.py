@@ -5,11 +5,11 @@ Each subfigure contains Test1 (75), Test2 (71), and Combined (146) panels.
 Regressions, 95% bootstrap confidence intervals, and Pearson statistics are
 recomputed from the original CSVs, rather than joining raster images.
 
-Run from any directory:
-    python /path/to/STAPLE/plot/plot_figure4.py
+Run from the repository root:
+    python plot/plot_figure4.py
 
 Dependencies: numpy, pandas, scipy, matplotlib (>=3.6), seaborn.
-Output: STAPLE/figure/figure4.tiff (1200 dpi, LZW lossless compression).
+Output: figure/figure4.tiff (1200 dpi, LZW lossless compression).
 """
 
 from pathlib import Path

@@ -1,6 +1,6 @@
 """Version boundary for corrected features and retrained checkpoints."""
 
-IMPLEMENTATION_VERSION = 'staple_v2_06_09'
+IMPLEMENTATION_VERSION = 'MERGEAff_v2_06_09'
 
 
 def require_current_checkpoint(checkpoint):

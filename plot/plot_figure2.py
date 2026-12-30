@@ -7,7 +7,7 @@ from matplotlib.ticker import MultipleLocator
 from scipy.stats import pearsonr
 from sklearn.metrics import mean_absolute_error
 
-# === Paths (relative to STAPLE/plot/) ===
+# === Paths (relative to the plot/ directory) ===
 script_dir = os.path.dirname(os.path.abspath(__file__))
 result_dir = os.path.join(script_dir, '..', 'result')
 output_dir = os.path.abspath(os.path.join(script_dir, '..', 'figure'))
