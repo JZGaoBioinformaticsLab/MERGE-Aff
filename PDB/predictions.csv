@@ -1,0 +1,4 @@
+pdb,ligand,receptor,predicted_dG,status
+1WEJ,"H, L",F,-12.0066,success
+1PPE,E,I,-13.5507,success
+1PVH,A,B,-9.8052,success
