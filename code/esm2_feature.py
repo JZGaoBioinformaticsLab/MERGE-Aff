@@ -6,7 +6,8 @@ from typing import Dict, Tuple, List, Optional
 import os
 
 LOCAL_ESM2_MODEL_PATH = os.path.expanduser(os.environ.get(
-    'STAPLE_ESM2_PATH', '~/.cache/esm2_models/facebook_esm2_t33_650M_UR50D'
+    'MERGE_AFF_ESM2_PATH',
+    os.environ.get('STAPLE_ESM2_PATH', '~/.cache/esm2_models/facebook_esm2_t33_650M_UR50D'),
 ))
 
 try:
