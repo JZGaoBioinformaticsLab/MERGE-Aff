@@ -17,17 +17,16 @@ Use Python 3.9 to reproduce the verified CPU setup. The reference run used Pytho
 ```bash
 git clone https://github.com/JZGaoBioinformaticsLab/MERGE-Aff.git
 cd MERGE-Aff
-python3.9 -m venv .venv
-source .venv/bin/activate
+python3.9 -m venv MERGEAff
+source MERGEAff/bin/activate
 
 python -m pip install \
   torch==2.7.0 transformers==4.49.0 numpy==1.26.4 pandas==2.2.3 \
-  biopython==1.78 tqdm==4.67.1 safetensors==0.5.3 huggingface-hub==0.29.2
+  biopython==1.78 tqdm==4.67.1 safetensors==0.5.3 huggingface-hub==0.29.2 \
+  scipy==1.13.1 scikit-learn==1.6.1 matplotlib==3.9.2 seaborn==0.13.2
 ```
 
 PyTorch and Transformers run the models, Biopython reads PDB structures, NumPy and pandas handle arrays and CSV files, and tqdm displays progress. The setup below uses `huggingface-hub` to download ESM2 and `safetensors` to load its weights. For a CUDA installation, choose the PyTorch build for your platform. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
-
-Benchmark evaluation also uses `scipy` and `scikit-learn`. Training additionally uses `matplotlib` and `seaborn` to generate plots. The example predictions only require the packages in the installation command above.
 
 ## Download and configure ESM2
 
@@ -71,19 +70,13 @@ python code/predict.py \
   --cpu
 ```
 
-The command uses a separate output path so you can compare it with the checked-in [`PDB/predictions.csv`](PDB/predictions.csv). Omit `--cpu` to let the script use CUDA when available. Use `--cache-dir PATH` to save and reuse computed features across runs.
+The command writes results to `PDB/predictions.local.csv`. The example reference results are available in [`PDB/predictions.csv`](PDB/predictions.csv). Omit `--cpu` to let the script use CUDA when available. Use `--cache-dir PATH` to save and reuse computed features across runs.
 
 | PDB ID | Ligand chains | Receptor chains | Reference `predicted_dG` |
 | --- | --- | --- | ---: |
 | `1WEJ` | `H, L` | `F` | -12.0066 |
 | `1PPE` | `E` | `I` | -13.5507 |
 | `1PVH` | `A` | `B` | -9.8052 |
-
-All three reference rows have `status=success`. Compare the generated CSV with the reference using the command below. Small numerical differences can occur across hardware or package versions.
-
-```bash
-diff -u PDB/predictions.csv PDB/predictions.local.csv
-```
 
 ### Predict your own complexes
 
